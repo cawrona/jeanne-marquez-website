@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeanne Marquez — Violinist</title>
+<meta name="claude:search" content="Draft website for a Filipino concert violinist: biography, press quotes, performance videos, concert history and repertoire. Dark, editorial classical-music design with full-screen concert photography and Bodoni type. Similar to a classical artist or soloist portfolio site.">
+<meta name="description" content="Jeanne Marquez, Filipino violinist. Juilliard graduate, soloist with the Manila Symphony Orchestra. Biography, media, performances and contact.">
+<meta property="og:title" content="Jeanne Marquez — Violinist">
+<meta property="og:image" content="https://i.ytimg.com/vi/lHCojdZ3hcg/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Libraries: Lenis (smooth scroll), Swiper (press carousel), GSAP + ScrollTrigger (motion) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+<style>
+  :root{
+    --black:#0b0a09;
+    --char:#161412;
+    --cream:#f4efe7;
+    --cream-2:#ebe4d8;
+    --ink:#1b1815;
+    --stone:#8b8278;
+    --accent:#c4532f;   /* vermilion, after her Sibelius gown */
+    --gold:#c9a86a;
+    --serif:"Bodoni Moda", "Didot", Georgia, serif;
+    --sans:"Jost", system-ui, sans-serif;
+    --pad:clamp(1.25rem,5vw,5rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .label{font-size:.7rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+
+  .draft{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--gold);color:var(--black);text-align:center;font-size:.72rem;font-weight:500;letter-spacing:.08em;padding:.45rem 1rem}
+  footer{padding-bottom:3.5rem !important}
+  /* ---------- NAV ---------- */
+  nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.6rem var(--pad);color:#fff;transition:background .4s,padding .4s,color .4s}
+  nav.solid{background:rgba(244,239,231,.96);backdrop-filter:blur(12px);color:var(--ink);padding:1rem var(--pad);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .brand{font-family:var(--serif);font-size:1.55rem;font-weight:400;letter-spacing:.02em}
+  .nav-links{display:flex;gap:2.4rem}
+  .nav-links a{font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;position:relative;padding:.3rem 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;color:inherit;cursor:pointer;width:28px;height:18px;position:relative;z-index:60}
+  .burger span{position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .3s,top .3s}
+  .burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:13px}
+  body.menu-open .burger span:nth-child(1){top:9px;transform:rotate(45deg)}
+  body.menu-open .burger span:nth-child(2){top:9px;transform:rotate(-45deg)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;background:var(--black);color:#fff;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 30%;opacity:.88;will-change:transform}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(11,10,9,.92) 0%,rgba(11,10,9,.55) 38%,rgba(11,10,9,0) 65%),
+      linear-gradient(0deg,rgba(11,10,9,.85) 0%,rgba(11,10,9,0) 40%)}
+  .hero-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(3rem,8vh,6rem)}
+  .hero .label{color:var(--gold)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,10.5vw,9rem);line-height:.92;letter-spacing:-.03em;margin:1.2rem 0 1.8rem}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line>span{display:inline-block}
+  .hero h1 em{font-style:italic;padding-left:.12em}
+  .hero-sub{display:flex;gap:3rem;align-items:flex-end;flex-wrap:wrap}
+  .hero-sub p{max-width:26rem;color:rgba(255,255,255,.75);font-size:1rem}
+  .play-link{display:inline-flex;align-items:center;gap:1rem;font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+  .play-link i{width:52px;height:52px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s}
+  .play-link i::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+  .play-link:hover i{background:var(--accent);border-color:var(--accent)}
+  .hero-credit{position:absolute;right:var(--pad);bottom:clamp(3rem,8vh,6rem);z-index:2;font-size:.68rem;letter-spacing:.12em;color:rgba(255,255,255,.55);text-align:right;line-height:1.6}
+
+  /* ---------- NEWS TICKER ---------- */
+  .news{background:var(--accent);color:#fff;padding:1.1rem var(--pad);display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+  .news .label{opacity:.85}
+  .news p{font-family:var(--serif);font-size:1.25rem;flex:1;min-width:260px}
+  .news a{font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(5rem,11vw,9rem) var(--pad)}
+  .container{max-width:1240px;margin:0 auto}
+  .s-title{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:end;margin-bottom:clamp(3rem,6vw,5rem)}
+  .s-title h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.8rem);line-height:.95;letter-spacing:-.03em}
+  .s-title .label{color:var(--stone);padding-bottom:.8rem;border-bottom:1px solid rgba(0,0,0,.12)}
+
+  /* ---------- BIOGRAPHY ---------- */
+  .bio-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
+  .bio-photo{position:sticky;top:7rem}
+  .bio-photo figure{position:relative;background:#fff;padding:0;overflow:hidden}
+  .bio-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.92)}
+  .bio-photo figcaption{font-size:.7rem;color:var(--stone);margin-top:.8rem;letter-spacing:.04em}
+  .bio-lede{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.4;font-weight:400;margin-bottom:2.4rem}
+  .bio-lede em{color:var(--accent)}
+  .bio-text p{margin-bottom:1.35rem;font-size:1.02rem;color:#3a342e}
+  .bio-text p.dropcap::first-letter{font-family:var(--serif);float:left;font-size:4.6rem;line-height:.8;padding:.45rem .6rem 0 0;color:var(--ink)}
+  .highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:3rem;border-top:1px solid rgba(0,0,0,.12)}
+  .highlights div{padding:1.4rem 1rem 1.4rem 0;border-bottom:1px solid rgba(0,0,0,.12)}
+  .highlights div:nth-child(odd){padding-right:2rem;border-right:1px solid rgba(0,0,0,.12)}
+  .highlights div:nth-child(even){padding-left:2rem}
+  .highlights b{display:block;font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2}
+  .highlights span{font-size:.8rem;color:var(--stone)}
+
+  /* ---------- PRESS ---------- */
+  .press{background:var(--black);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .press .swiper{max-width:980px;margin:0 auto;padding-bottom:4rem}
+  .quote{display:flex;flex-direction:column;justify-content:center;min-height:15rem}
+  .quote blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.2;letter-spacing:-.01em}
+  .quote blockquote::before{content:"“";color:var(--accent)}
+  .quote blockquote::after{content:"”";color:var(--accent)}
+  .quote cite{font-style:normal;margin-top:1.8rem;display:block;color:var(--gold)}
+  .press .swiper-pagination-bullet{width:30px;height:2px;border-radius:0;background:rgba(255,255,255,.3);opacity:1;transition:background .3s}
+  .press .swiper-pagination-bullet-active{background:var(--gold)}
+
+  /* ---------- MEDIA ---------- */
+  .media{background:var(--char);color:#fff}
+  .media .s-title .label{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)}
+  .feature{display:grid;grid-template-columns:8fr 4fr;gap:2.5rem;align-items:end;margin-bottom:2.5rem}
+  .vid{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+  .vid:hover img{transform:scale(1.04);opacity:1}
+  .vid .btn-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(11,10,9,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.55);transition:background .3s,transform .3s,border-color .3s}
+  .vid .btn-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .vid:hover .btn-play{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}
+  .vid .yt{position:absolute;right:.9rem;bottom:.7rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;transition:opacity .3s}
+  .vid:hover .yt{opacity:1}
+  .vid-meta .label{color:var(--gold)}
+  .vid-meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:.8rem 0 1rem}
+  .vid-meta p{color:rgba(255,255,255,.6);font-size:.92rem}
+  .vid-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .vid-row .btn-play{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .vid-row .btn-play::after{border-left-width:12px;border-top-width:7px;border-bottom-width:7px}
+  .card h4{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin-top:1rem;line-height:1.2}
+  .card p{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.3rem}
+  .audio{aspect-ratio:16/9;background:linear-gradient(135deg,#2a1a14,#0e0c0a);display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;border:1px solid rgba(255,255,255,.08);transition:border-color .3s}
+  .audio:hover{border-color:var(--gold)}
+  .audio .wave{display:flex;gap:3px;align-items:center;height:48px}
+  .audio .wave span{flex:1;background:var(--gold);opacity:.7;border-radius:1px}
+  .channel{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.12)}
+  .channel p{font-family:var(--serif);font-size:1.3rem}
+  .btn{display:inline-block;padding:1rem 2rem;font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;border:1px solid currentColor;transition:background .3s,color .3s,border-color .3s}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* ---------- PERFORMANCES ---------- */
+  .tba{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;background:var(--cream-2);padding:2rem 2.4rem;margin-bottom:4rem}
+  .tba p{font-family:var(--serif);font-size:1.5rem}
+  .tba span{font-size:.9rem;color:var(--stone);display:block;font-family:var(--sans)}
+  .perf{display:grid;grid-template-columns:150px 1fr 1.1fr;gap:2.5rem;padding:2.2rem 0;border-top:1px solid rgba(0,0,0,.12);align-items:baseline;transition:background .3s}
+  .perf:last-child{border-bottom:1px solid rgba(0,0,0,.12)}
+  .perf .when{font-family:var(--serif);font-size:1.6rem;line-height:1}
+  .perf .when small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-top:.5rem}
+  .perf h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.15}
+  .perf h3 em{color:var(--accent)}
+  .perf .detail{font-size:.92rem;color:#4b443d}
+  .perf .detail b{font-weight:500;color:var(--ink)}
+
+  /* ---------- REPERTOIRE ---------- */
+  .rep{background:var(--cream-2)}
+  .rep-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,4rem)}
+  .rep-cols h3{margin-bottom:1.4rem;color:var(--accent)}
+  .rep-cols li{list-style:none;padding:.8rem 0;border-bottom:1px solid rgba(0,0,0,.1);font-size:.95rem}
+  .rep-cols li b{font-family:var(--serif);font-weight:500;font-size:1.2rem;display:block;line-height:1.2}
+  .rep-cols li span{color:var(--stone)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--black);color:#fff}
+  .contact .s-title .label{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)}
+  .contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(3rem,6vw,6rem)}
+  .contact-info p{color:rgba(255,255,255,.65);margin-bottom:2.5rem;max-width:26rem}
+  .contact-info dl div{padding:1.2rem 0;border-top:1px solid rgba(255,255,255,.12)}
+  .contact-info dt{color:var(--gold);margin-bottom:.3rem}
+  .contact-info dd{font-family:var(--serif);font-size:1.3rem}
+  .contact-info dd a{border-bottom:1px solid rgba(255,255,255,.3)}
+  .contact-info dd a:hover{color:var(--gold)}
+  form{display:grid;gap:1.6rem}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+  form label{display:grid;gap:.5rem;font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;padding:.6rem 0;outline:none;transition:border-color .3s;border-radius:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+  select option{background:var(--black)}
+  textarea{resize:vertical;min-height:120px}
+  form .btn{justify-self:start;background:#fff;color:var(--ink);border-color:#fff;cursor:pointer;font-family:var(--sans)}
+  form .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  footer{background:var(--black);color:rgba(255,255,255,.45);padding:2.5rem var(--pad);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.75rem}
+  footer .brand{color:#fff;font-size:1.2rem}
+  footer a:hover{color:#fff}
+
+  /* ---------- REVEAL ---------- */
+  .js .rv{opacity:0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .nav-links{position:fixed;inset:0;background:var(--black);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+    .nav-links a{font-size:.9rem}
+    body.menu-open .nav-links{opacity:1;pointer-events:auto}
+    body.menu-open nav{color:#fff}
+    .burger{display:block}
+    .hero img{object-position:48% 30%}
+    .hero::after{background:linear-gradient(0deg,rgba(11,10,9,.95) 0%,rgba(11,10,9,.5) 45%,rgba(11,10,9,.15) 100%)}
+    .hero-credit{display:none}
+    .bio-grid,.feature,.contact-grid{grid-template-columns:1fr}
+    .bio-photo{position:static;max-width:380px}
+    .vid-row,.rep-cols{grid-template-columns:1fr}
+    .perf{grid-template-columns:1fr;gap:.6rem}
+    .s-title{grid-template-columns:1fr;gap:1rem}
+    .f-row,.highlights{grid-template-columns:1fr}
+    .highlights div:nth-child(n){padding:1.2rem 0;border-right:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="draft">Draft preview prepared for Jeanne Marquez · not yet her official site</div>
+<nav id="nav">
+  <a href="#top" class="brand">Jeanne Marquez</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#biography">Biography</a>
+    <a href="#media">Media</a>
+    <a href="#performances">Performances</a>
+    <a href="#repertoire">Repertoire</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <img src="images/sibelius.jpg" alt="Jeanne Marquez performing the Sibelius Violin Concerto with the Manila Symphony Orchestra">
+  <div class="hero-inner">
+    <div class="label">Violinist</div>
+    <h1><span class="line"><span>Jeanne</span></span><span class="line"><span><em>Marquez</em></span></span></h1>
+    <div class="hero-sub">
+      <p>Filipino violinist. Juilliard graduate. A voice that, in the words of the Manila Symphony Orchestra, has “matured as a musician, not just a violinist.”</p>
+      <a href="https://www.youtube.com/watch?v=lHCojdZ3hcg" target="_blank" rel="noopener" class="play-link"><i></i>Watch: Sibelius Concerto</a>
+    </div>
+  </div>
+  <div class="hero-credit">Sibelius Violin Concerto<br>Manila Symphony Orchestra · Tarmo Peltokoski</div>
+</header>
+
+<!-- NEWS -->
+<div class="news">
+  <span class="label">Recent</span>
+  <p>4 July 2026 — Lucio San Pedro’s Violin Concerto in D minor with the Manila Symphony Orchestra at the Metropolitan Theater, for the orchestra’s centennial season.</p>
+  <a href="#performances">All performances</a>
+</div>
+
+<!-- BIOGRAPHY -->
+<section id="biography">
+  <div class="container">
+    <div class="s-title rv"><h2>Biography</h2><span class="label">From Cavite to Juilliard</span></div>
+    <div class="bio-grid">
+      <div class="bio-photo rv">
+        <figure>
+          <img src="images/portrait.jpg" alt="Portrait of Jeanne Marquez holding her violin">
+        </figure>
+        <figcaption>Photo: From the Top</figcaption>
+      </div>
+      <div class="bio-text rv">
+        <p class="bio-lede">Filipino violinist <em>Jeanne Marquez</em> brings a singing, deeply felt sound to the concert stage, moving between the great Romantic concertos and the music of her homeland.</p>
+
+        <p class="dropcap">Born in Cavite, Philippines, Jeanne began the violin at the age of six under Professor Cedric Lachenal. In 2014 she became the youngest founding member of the Manila Symphony Junior Orchestra under Jeffrey Solares, and later served as its concertmaster, touring with the orchestra to the Summa Cum Laude International Music Festival in Vienna.</p>
+
+        <p>At fifteen she made a celebrated solo debut with the Manila Symphony Orchestra, performing the Sibelius Violin Concerto with Filipino-Finnish conductor Tarmo Peltokoski in 2019, a performance VERA Files called “easily concert of the year in Manila.” She has since returned to the MSO as soloist in the concertos of Mendelssohn (2023, on tour to Manila, Iloilo and Science City of Muñoz) and Brahms (2024).</p>
+
+        <p>In 2020 Jeanne entered the Colburn Music Academy in Los Angeles as a Kohl Scholar, studying with Joan Kwuon. In 2022 she appeared on NPR’s <i>From the Top</i> playing Nicanor Abelardo’s <i>Cavatina</i>, received a Jack Kent Cooke Young Artist Award, and won first prize at both the New York Laureate International Music Competition and the New York Young Performers Prize Competition. That autumn she began her studies at The Juilliard School as a scholar with Joel Smirnoff, graduating with a Bachelor of Music in 2026.</p>
+
+        <p>A committed chamber musician, she has performed with cellist Zoltán Onczay and pianist Abelardo Galang II, and has worked with David Bowlin, Elena Urioste and Alexander Kerr at the Sarasota Music Festival. In July 2026 she returned home to give Lucio San Pedro’s Violin Concerto in D minor, the first complete violin concerto by a Filipino composer, with the Manila Symphony Orchestra in its centennial season.</p>
+
+        <div class="highlights">
+          <div><b>The Juilliard School</b><span>B.M., 2026 · studied with Joel Smirnoff</span></div>
+          <div><b>Colburn Music Academy</b><span>Kohl Scholar · studied with Joan Kwuon</span></div>
+          <div><b>Jack Kent Cooke</b><span>Young Artist Award, 2022</span></div>
+          <div><b>First Prize ×2</b><span>NY Laureate & NY Young Performers Prize, 2022</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press" aria-label="Press">
+  <div class="swiper" id="pressSwiper"><div class="swiper-wrapper">
+    <div class="swiper-slide quote"><blockquote>Easily concert of the year in Manila.</blockquote><cite class="label">VERA Files · on the Sibelius Concerto, 2019</cite></div>
+    <div class="swiper-slide quote"><blockquote>She has matured as a musician, not just a violinist.</blockquote><cite class="label">Jeffrey Solares · Manila Symphony Orchestra</cite></div>
+    <div class="swiper-slide quote"><blockquote>Simply bewitching.</blockquote><cite class="label">VERA Files · on Gardel’s Por una cabeza</cite></div>
+  </div><div class="swiper-pagination"></div></div>
+</section>
+
+<!-- MEDIA -->
+<section class="media" id="media">
+  <div class="container">
+    <div class="s-title rv"><h2>Watch &amp; Listen</h2><span class="label">Performances on film</span></div>
+
+    <div class="feature rv">
+      <a class="vid" href="https://www.youtube.com/watch?v=lHCojdZ3hcg" target="_blank" rel="noopener" id="featureVid"><img src="images/sibelius.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+      <div class="vid-meta">
+        <div class="label">Featured</div>
+        <h3>Sibelius<br>Violin Concerto</h3>
+        <p>Movements II and III. Manila Symphony Orchestra, conducted by Tarmo Peltokoski, 2019.</p>
+      </div>
+    </div>
+
+    <div class="vid-row rv">
+      <div class="card">
+        <a class="vid" href="https://www.youtube.com/watch?v=GCXRps8uTuM" target="_blank" rel="noopener"><img src="images/paraiso.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+        <h4>Ryan Cayabyab · <i>Paraiso</i></h4>
+        <p>With Louis Talusan and the Manila Symphony Junior Orchestra · Pfarrkirche Abtenau, Salzburg, 2024</p>
+      </div>
+      <div class="card">
+        <a class="vid" href="https://www.youtube.com/watch?v=7GvdET316L8" target="_blank" rel="noopener"><img src="images/alleluia.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+        <h4>Alejandro Consolacion II · <i>Alleluia</i></h4>
+        <p>For violin and piano, with the composer at the piano</p>
+      </div>
+      <a class="card" href="https://soundcloud.com/fromthetop-1/5-jeanne-rafaella-ibanez" target="_blank" rel="noopener">
+        <div class="audio">
+          <span class="label" style="color:var(--gold)">Audio · NPR</span>
+          <div class="wave" id="wave"></div>
+        </div>
+        <h4>Nicanor Abelardo · <i>Cavatina</i>, Op. 7</h4>
+        <p>From the Top, Show 410 · listen on SoundCloud ↗</p>
+      </a>
+    </div>
+
+    <div class="channel rv">
+      <p>More performances on Jeanne’s YouTube channel</p>
+      <a class="btn" href="https://www.youtube.com/@jmarquezviolin" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCES -->
+<section id="performances">
+  <div class="container">
+    <div class="s-title rv"><h2>Performances</h2><span class="label">Selected engagements</span></div>
+
+    <div class="tba rv">
+      <p>Upcoming dates<span>New engagements will be announced here. For bookings, get in touch.</span></p>
+      <a href="#contact" class="btn fill">Booking enquiries</a>
+    </div>
+
+    <div class="rv">
+      <div class="perf">
+        <div class="when">4 Jul<small>2026</small></div>
+        <h3>San Pedro · Violin Concerto in <em>D minor</em>, Op. 51</h3>
+        <div class="detail"><b>Manila Symphony Orchestra</b> · Jose Reyna Jr., conductor<br>Metropolitan Theater, Manila · Centennial season. Also: Buenaventura, <i>Youth</i></div>
+      </div>
+      <div class="perf">
+        <div class="when">2 Jul<small>2025</small></div>
+        <h3>Chamber recital</h3>
+        <div class="detail"><b>With Zoltán Onczay, cello & Abelardo Galang II, piano</b><br>MSO Music Hall, Manila · Bartók, Piazzolla, Cayabyab</div>
+      </div>
+      <div class="perf">
+        <div class="when">2 Jul<small>2024</small></div>
+        <h3>Cayabyab · <em>Paraiso</em></h3>
+        <div class="detail"><b>Manila Symphony Junior Orchestra</b> · European tour<br>Pfarrkirche Abtenau, Salzburg, Austria</div>
+      </div>
+      <div class="perf">
+        <div class="when">2024</div>
+        <h3>Brahms · Violin Concerto</h3>
+        <div class="detail"><b>Manila Symphony Orchestra</b><br>Manila</div>
+      </div>
+      <div class="perf">
+        <div class="when">2023</div>
+        <h3>Mendelssohn · Violin Concerto</h3>
+        <div class="detail"><b>Manila Symphony Orchestra</b> · tour<br>Manila · Iloilo · Science City of Muñoz</div>
+      </div>
+      <div class="perf">
+        <div class="when">26 Jul<small>2022</small></div>
+        <h3>Recital with Gabriel Allan Paguirigan</h3>
+        <div class="detail"><b>Performing Arts Hall, UP Visayas</b>, Iloilo City<br>Mendelssohn, Saint-Saëns, Gardel</div>
+      </div>
+      <div class="perf">
+        <div class="when">19 Jun<small>2022</small></div>
+        <h3>Gardel · <em>Por una cabeza</em></h3>
+        <div class="detail"><b>Manila Symphony Orchestra</b> · Jeffrey Solares, conductor<br>Samsung Performing Arts Theater, Makati</div>
+      </div>
+      <div class="perf">
+        <div class="when">Feb<small>2022</small></div>
+        <h3>NPR’s <em>From the Top</em>, Show 410</h3>
+        <div class="detail"><b>Abelardo · Cavatina, Op. 7</b><br>Jack Kent Cooke Young Artist</div>
+      </div>
+      <div class="perf">
+        <div class="when">2019</div>
+        <h3>Sibelius · Violin Concerto</h3>
+        <div class="detail"><b>Manila Symphony Orchestra</b> · Tarmo Peltokoski, conductor<br>Solo debut with the MSO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPERTOIRE -->
+<section class="rep" id="repertoire">
+  <div class="container">
+    <div class="s-title rv"><h2>Repertoire</h2><span class="label">Selected works</span></div>
+    <div class="rep-cols rv">
+      <div>
+        <h3 class="label">Concertos</h3>
+        <ul>
+          <li><b>Brahms</b><span>Violin Concerto in D major, Op. 77</span></li>
+          <li><b>Mendelssohn</b><span>Violin Concerto in E minor, Op. 64</span></li>
+          <li><b>Sibelius</b><span>Violin Concerto in D minor, Op. 47</span></li>
+          <li><b>San Pedro</b><span>Violin Concerto in D minor, Op. 51</span></li>
+          <li><b>Lalo</b><span>Symphonie espagnole</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="label">Solo &amp; Recital</h3>
+        <ul>
+          <li><b>Bach</b><span>Partita No. 2 in D minor, Ciaccona</span></li>
+          <li><b>Saint-Saëns</b><span>Introduction et Rondo capriccioso</span></li>
+          <li><b>Corigliano</b><span><i>The Red Violin</i> Caprices</span></li>
+          <li><b>Gardel</b><span><i>Por una cabeza</i> (arr. John Williams)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="label">Filipino Composers</h3>
+        <ul>
+          <li><b>Nicanor Abelardo</b><span>Cavatina, Op. 7</span></li>
+          <li><b>Lucio San Pedro</b><span>Violin Concerto in D minor</span></li>
+          <li><b>Antonio Buenaventura</b><span><i>Youth</i></span></li>
+          <li><b>Ryan Cayabyab</b><span><i>Paraiso</i></span></li>
+          <li><b>Alejandro Consolacion II</b><span><i>Alleluia</i></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="s-title rv"><h2>Contact</h2><span class="label">Engagements &amp; enquiries</span></div>
+    <div class="contact-grid">
+      <div class="contact-info rv">
+        <p>For concert engagements, recitals, chamber collaborations and press, please get in touch.</p>
+        <dl>
+          <div><dt class="label">YouTube</dt><dd><a href="https://www.youtube.com/@jmarquezviolin" target="_blank" rel="noopener">@jmarquezviolin</a></dd></div>
+        </dl>
+      </div>
+      <form class="rv" id="form">
+        <div class="f-row">
+          <label>Name<input name="name" required></label>
+          <label>Email<input name="email" type="email" required></label>
+        </div>
+        <div class="f-row">
+          <label>Enquiry
+            <select name="type">
+              <option>Concert engagement</option>
+              <option>Recital / chamber music</option>
+              <option>Press &amp; media</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Organisation<input name="org"></label>
+        </div>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p id="formMsg" style="font-size:.9rem;color:var(--gold);min-height:1.4em"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">Jeanne Marquez</span>
+  <span>Draft website for Jeanne Marquez, <span id="yr"></span>. Photos: From the Top; Manila Symphony Orchestra; Manila Symphony Junior Orchestra.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script>
+  // Booking email: set this to Jeanne's real address before going live
+  const BOOKING_EMAIL = "";
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = window.gsap && window.ScrollTrigger;
+  if (hasGsap) document.documentElement.classList.add('js');
+
+  // Smooth scrolling (Lenis), synced with GSAP
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: .09 });
+    if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  }
+  const goTo = (target, opts = {}) => lenis ? lenis.scrollTo(target, { offset: -70, duration: 1.4, ...opts }) : document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href'); if (h.length < 2) return;
+    e.preventDefault(); document.body.classList.remove('menu-open'); goTo(h);
+  }));
+
+  // Nav
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > innerHeight * .85);
+  addEventListener('scroll', onScroll); onScroll();
+  document.getElementById('burger').onclick = () => document.body.classList.toggle('menu-open');
+
+  // Motion (GSAP + ScrollTrigger)
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (reduce) { gsap.set('.rv', { opacity: 1 }); }
+    else {
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      tl.from('.hero img', { scale: 1.12, duration: 2.6 })
+        .from('.hero .label', { y: 20, opacity: 0, duration: 1 }, .3)
+        .from('.hero h1 .line>span', { yPercent: 110, duration: 1.5, stagger: .12 }, .4)
+        .from('.hero-sub, .hero-credit', { y: 24, opacity: 0, duration: 1.2, stagger: .1 }, .9);
+
+      gsap.to('.hero img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+      gsap.utils.toArray('.rv').forEach(el => gsap.fromTo(el, { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' }
+      }));
+      gsap.utils.toArray('.perf').forEach(el => gsap.from(el, { x: -24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+      gsap.fromTo('.bio-photo img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#biography', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+  }
+
+  // Press carousel (Swiper)
+  if (window.Swiper) new Swiper('#pressSwiper', {
+    effect: 'fade', fadeEffect: { crossFade: true }, loop: true, speed: 1200,
+    autoplay: reduce ? false : { delay: 6000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true }
+  });
+
+  // Decorative waveform
+  const w = document.getElementById('wave');
+  for (let i = 0; i < 48; i++) { const s = document.createElement('span'); s.style.height = (18 + Math.abs(Math.sin(i * .55) * 60) + Math.random() * 22) + '%'; w.appendChild(s); }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const msg = document.getElementById('formMsg');
+    if (!BOOKING_EMAIL) { msg.textContent = 'Enquiries open once the booking email is set. Nothing was sent.'; return; }
+    msg.textContent = `Your email app should open. If it doesn't, write to ${BOOKING_EMAIL}.`;
+    const subject = `${f.get('type')}: ${f.get('name')}${f.get('org') ? ' (' + f.get('org') + ')' : ''}`;
+    const body = `${f.get('message')}\n\n${f.get('name')}\n${f.get('email')}`;
+    location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+</script>
+</body>
+</html>
