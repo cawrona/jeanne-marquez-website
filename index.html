@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<!-- Libraries: Lenis (smooth scroll), Swiper (press carousel), GSAP + ScrollTrigger (motion) -->
+<!-- Libraries: Lenis (smooth scroll), Swiper (press carousel), lite-youtube-embed (fast video), GSAP + ScrollTrigger (motion) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.3/src/lite-yt-embed.css">
 <style>
   :root{
     --black:#0b0a09;
@@ -116,20 +117,18 @@
   .media{background:var(--char);color:#fff}
   .media .s-title .label{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15)}
   .feature{display:grid;grid-template-columns:8fr 4fr;gap:2.5rem;align-items:end;margin-bottom:2.5rem}
-  .vid{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
-  .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
-  .vid:hover img{transform:scale(1.04);opacity:1}
-  .vid .btn-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(11,10,9,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.55);transition:background .3s,transform .3s,border-color .3s}
-  .vid .btn-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
-  .vid:hover .btn-play{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}
-  .vid .yt{position:absolute;right:.9rem;bottom:.7rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;transition:opacity .3s}
-  .vid:hover .yt{opacity:1}
+  lite-youtube{max-width:none;background-color:#000;background-size:cover;background-position:center}
+  lite-youtube::before{display:none}
+  lite-youtube>.lty-playbtn{background:none !important;filter:none;border:0}
+  lite-youtube>.lty-playbtn::before{content:"";position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(11,10,9,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.55);transition:background .3s,transform .3s,border-color .3s}
+  lite-youtube>.lty-playbtn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  lite-youtube:hover>.lty-playbtn::before{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}
   .vid-meta .label{color:var(--gold)}
   .vid-meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:.8rem 0 1rem}
   .vid-meta p{color:rgba(255,255,255,.6);font-size:.92rem}
   .vid-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-  .vid-row .btn-play{width:56px;height:56px;margin:-28px 0 0 -28px}
-  .vid-row .btn-play::after{border-left-width:12px;border-top-width:7px;border-bottom-width:7px}
+  .vid-row lite-youtube>.lty-playbtn::before{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .vid-row lite-youtube>.lty-playbtn::after{border-left-width:12px;border-top-width:7px;border-bottom-width:7px}
   .card h4{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin-top:1rem;line-height:1.2}
   .card p{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.3rem}
   .audio{aspect-ratio:16/9;background:linear-gradient(135deg,#2a1a14,#0e0c0a);display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;border:1px solid rgba(255,255,255,.08);transition:border-color .3s}
@@ -233,7 +232,7 @@
     <h1><span class="line"><span>Jeanne</span></span><span class="line"><span><em>Marquez</em></span></span></h1>
     <div class="hero-sub">
       <p>Filipino violinist. Juilliard graduate. A voice that, in the words of the Manila Symphony Orchestra, has “matured as a musician, not just a violinist.”</p>
-      <a href="https://www.youtube.com/watch?v=lHCojdZ3hcg" target="_blank" rel="noopener" class="play-link"><i></i>Watch: Sibelius Concerto</a>
+      <a href="#featureVid" class="play-link" data-jump><i></i>Watch: Sibelius Concerto</a>
     </div>
   </div>
   <div class="hero-credit">Sibelius Violin Concerto<br>Manila Symphony Orchestra · Tarmo Peltokoski</div>
@@ -294,7 +293,7 @@
     <div class="s-title rv"><h2>Watch &amp; Listen</h2><span class="label">Performances on film</span></div>
 
     <div class="feature rv">
-      <a class="vid" href="https://www.youtube.com/watch?v=lHCojdZ3hcg" target="_blank" rel="noopener" id="featureVid"><img src="images/sibelius.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+      <lite-youtube videoid="lHCojdZ3hcg" id="featureVid" playlabel="Play: Sibelius Violin Concerto" params="rel=0" style="background-image:url('images/sibelius.jpg')"></lite-youtube>
       <div class="vid-meta">
         <div class="label">Featured</div>
         <h3>Sibelius<br>Violin Concerto</h3>
@@ -304,12 +303,12 @@
 
     <div class="vid-row rv">
       <div class="card">
-        <a class="vid" href="https://www.youtube.com/watch?v=GCXRps8uTuM" target="_blank" rel="noopener"><img src="images/paraiso.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+        <lite-youtube videoid="GCXRps8uTuM" playlabel="Play: Paraiso" params="rel=0" style="background-image:url('images/paraiso.jpg')"></lite-youtube>
         <h4>Ryan Cayabyab · <i>Paraiso</i></h4>
         <p>With Louis Talusan and the Manila Symphony Junior Orchestra · Pfarrkirche Abtenau, Salzburg, 2024</p>
       </div>
       <div class="card">
-        <a class="vid" href="https://www.youtube.com/watch?v=7GvdET316L8" target="_blank" rel="noopener"><img src="images/alleluia.jpg" alt=""><span class="btn-play"></span><span class="yt">Watch on YouTube ↗</span></a>
+        <lite-youtube videoid="7GvdET316L8" playlabel="Play: Alleluia" params="rel=0" style="background-image:url('images/alleluia.jpg')"></lite-youtube>
         <h4>Alejandro Consolacion II · <i>Alleluia</i></h4>
         <p>For violin and piano, with the composer at the piano</p>
       </div>
@@ -473,6 +472,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.3/src/lite-yt-embed.js"></script>
 <script>
   // Booking email: set this to Jeanne's real address before going live
   const BOOKING_EMAIL = "";
@@ -527,6 +527,14 @@
     autoplay: reduce ? false : { delay: 6000, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true }
   });
+
+  // Hero "Watch" button: glide to the featured film and start it
+  document.querySelector('[data-jump]').addEventListener('click', e => {
+    e.preventDefault(); e.stopImmediatePropagation();
+    const v = document.getElementById('featureVid');
+    if (lenis) lenis.scrollTo(v, { offset: -innerHeight * .2, duration: 1.4, onComplete: () => v.click() });
+    else { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => v.click(), 800); }
+  }, true);
 
   // Decorative waveform
   const w = document.getElementById('wave');

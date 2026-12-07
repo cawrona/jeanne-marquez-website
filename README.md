@@ -2,7 +2,7 @@
 
 Draft website for Filipino violinist Jeanne Marquez. A single static page: open `index.html` in a browser, or serve the folder with any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
 
-Fonts (Bodoni Moda, Jost) and libraries (GSAP + ScrollTrigger, Lenis, Swiper) load from Google Fonts and jsDelivr.
+Fonts (Bodoni Moda, Jost) and libraries (GSAP + ScrollTrigger, Lenis, Swiper, lite-youtube-embed) load from Google Fonts and jsDelivr.
 
 ## Before going live
 - Set `BOOKING_EMAIL` near the bottom of `index.html`.
