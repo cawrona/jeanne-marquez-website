@@ -1,0 +1,333 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Jeanne edits everything at https://app.pagescms.org. All content lives in content/site.json.
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: Website
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+
+      # ---------------- SETTINGS ----------------
+      - name: settings
+        label: Settings
+        type: object
+        fields:
+          - name: booking_email
+            label: Booking email
+            type: string
+            description: Where enquiries from the contact form go. Shown on the Contact section.
+          - name: show_draft_banner
+            label: Show the "draft preview" bar
+            type: boolean
+            description: Turn this off when the site is ready to go public.
+          - name: draft_banner_text
+            label: Draft bar text
+            type: string
+
+      # ---------------- TOP OF PAGE ----------------
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - name: label
+            label: Small label above the name
+            type: string
+          - name: first_name
+            label: First name
+            type: string
+            required: true
+          - name: last_name
+            label: Last name
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            type: text
+            description: One or two sentences. Put words between *stars* to make them italic.
+          - name: image
+            label: Big background photo
+            type: image
+            description: A wide (landscape) photo works best, at least 1600 pixels wide.
+          - name: image_description
+            label: Photo description
+            type: string
+            description: Describe the photo for people using screen readers.
+          - name: photo_credit
+            label: Photo caption (bottom right)
+            type: text
+          - name: watch_button_text
+            label: Watch button text
+            type: string
+            description: This button plays the featured video (set under Videos & audio).
+
+      # ---------------- NEWS BAR ----------------
+      - name: news
+        label: News bar (under the top photo)
+        type: object
+        fields:
+          - name: show
+            label: Show the news bar
+            type: boolean
+          - name: label
+            label: Label
+            type: string
+          - name: text
+            label: News text
+            type: text
+
+      # ---------------- BIOGRAPHY ----------------
+      - name: biography
+        label: Biography
+        type: object
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+          - name: portrait
+            label: Portrait photo
+            type: image
+            description: A tall (portrait) photo works best.
+          - name: portrait_credit
+            label: Photo credit
+            type: string
+          - name: lede
+            label: Opening sentence (large text)
+            type: text
+            description: Put words between *stars* to make them italic and coloured.
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+            description: Each box is one paragraph. Use *stars* around titles of works for italics.
+          - name: highlights
+            label: Highlights (boxes under the biography)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: detail
+                label: Detail
+                type: string
+
+      # ---------------- PRESS ----------------
+      - name: press
+        label: Press quotes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{quote}'
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+            description: Without quotation marks; they are added automatically.
+          - name: source
+            label: Source
+            type: string
+            description: e.g. "Philippine Star · on the Brahms Concerto, 2024"
+
+      # ---------------- VIDEOS & AUDIO ----------------
+      - name: media
+        label: Videos & audio
+        type: object
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+          - name: featured
+            label: Featured video (large)
+            type: object
+            fields:
+              - name: youtube
+                label: YouTube link
+                type: string
+                description: Paste the link from YouTube's Share button.
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - name: thumbnail
+                label: Cover image (optional)
+                type: image
+                description: Leave empty to use YouTube's own picture.
+          - name: videos
+            label: More videos
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: youtube
+                label: YouTube link
+                type: string
+                description: Paste the link from YouTube's Share button.
+              - name: title
+                label: Title
+                type: string
+                description: Put a work's title between *stars* for italics.
+              - name: description
+                label: Description
+                type: text
+              - name: thumbnail
+                label: Cover image (optional)
+                type: image
+                description: Leave empty to use YouTube's own picture.
+          - name: audio
+            label: Audio recording card
+            type: object
+            fields:
+              - name: show
+                label: Show the audio card
+                type: boolean
+              - name: label
+                label: Small label
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: string
+              - name: link
+                label: Link (SoundCloud, Spotify, etc.)
+                type: string
+          - name: channel_text
+            label: YouTube channel text
+            type: string
+          - name: channel_link
+            label: YouTube channel link
+            type: string
+
+      # ---------------- PERFORMANCES ----------------
+      - name: performances
+        label: Performances
+        type: object
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+          - name: no_upcoming_text
+            label: Text when there are no upcoming concerts
+            type: text
+          - name: list
+            label: Concerts
+            type: object
+            description: Concerts with a future date appear under "Upcoming" automatically, and move to "Past" after the day. Order doesn't matter.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} · {title}'
+            fields:
+              - name: date
+                label: Date
+                type: date
+                required: true
+                options:
+                  format: yyyy-MM-dd
+              - name: show_date_as
+                label: Show the date as
+                type: select
+                description: Use "Year only" or "Month and year" when the exact day isn't known.
+                options:
+                  values:
+                    - value: day
+                      label: Full date (4 Jul 2026)
+                    - value: month
+                      label: Month and year (Jul 2026)
+                    - value: year
+                      label: Year only (2026)
+              - name: title
+                label: Title / programme
+                type: string
+                required: true
+                description: e.g. "Brahms · Violin Concerto". Use *stars* for italics.
+              - name: with
+                label: Orchestra / partners (bold line)
+                type: string
+              - name: details
+                label: Venue & details
+                type: string
+              - name: ticket_link
+                label: Ticket link (upcoming concerts only)
+                type: string
+
+      # ---------------- REPERTOIRE ----------------
+      - name: repertoire
+        label: Repertoire
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{group}'
+        fields:
+          - name: group
+            label: Group name
+            type: string
+          - name: works
+            label: Works
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{composer} · {work}'
+            fields:
+              - name: composer
+                label: Composer
+                type: string
+              - name: work
+                label: Work
+                type: string
+
+      # ---------------- CONTACT ----------------
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: intro
+            label: Introduction
+            type: text
+          - name: links
+            label: Links (YouTube, Instagram, management…)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: text
+                label: Text shown
+                type: string
+              - name: url
+                label: Link
+                type: string
+          - name: enquiry_types
+            label: Enquiry types (contact form menu)
+            type: string
+            list: true
+
+      # ---------------- FOOTER ----------------
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: text
+            label: Footer text
+            type: text

@@ -1,0 +1,133 @@
+{
+  "settings": {
+    "show_draft_banner": true,
+    "draft_banner_text": "Draft preview prepared for Jeanne Marquez · not yet her official site",
+    "booking_email": ""
+  },
+  "hero": {
+    "label": "Violinist",
+    "first_name": "Jeanne",
+    "last_name": "Marquez",
+    "intro": "Filipino violinist. Juilliard graduate. A voice that, in the words of the Manila Symphony Orchestra, has “matured as a musician, not just a violinist.”",
+    "image": "images/sibelius.jpg",
+    "image_description": "Jeanne Marquez performing the Sibelius Violin Concerto with the Manila Symphony Orchestra",
+    "watch_button_text": "Watch: Sibelius Concerto",
+    "photo_credit": "Sibelius Violin Concerto\nManila Symphony Orchestra · Tarmo Peltokoski"
+  },
+  "news": {
+    "show": true,
+    "label": "Recent",
+    "text": "4 July 2026 — Lucio San Pedro’s Violin Concerto in D minor with the Manila Symphony Orchestra at the Metropolitan Theater, for the orchestra’s centennial season."
+  },
+  "biography": {
+    "subtitle": "From Cavite to Juilliard",
+    "portrait": "images/portrait.jpg",
+    "portrait_credit": "Photo: From the Top",
+    "lede": "Filipino violinist *Jeanne Marquez* brings a singing, deeply felt sound to the concert stage, moving between the great Romantic concertos and the music of her homeland.",
+    "paragraphs": [
+      "Born in Cavite, Philippines, Jeanne began the violin at the age of six under Professor Cedric Lachenal. In 2014 she became the youngest founding member of the Manila Symphony Junior Orchestra under Jeffrey Solares, and later served as its concertmaster, touring with the orchestra to the Summa Cum Laude International Music Festival in Vienna.",
+      "At fifteen she made a celebrated solo debut with the Manila Symphony Orchestra, performing the Sibelius Violin Concerto with Filipino-Finnish conductor Tarmo Peltokoski in 2019, a performance VERA Files called “easily concert of the year in Manila.” She has since returned to the MSO as soloist in the concertos of Mendelssohn (2023, on tour to Manila, Iloilo and Science City of Muñoz) and Brahms (2024).",
+      "In 2020 Jeanne entered the Colburn Music Academy in Los Angeles as a Kohl Scholar, studying with Joan Kwuon. In 2022 she appeared on NPR’s *From the Top* playing Nicanor Abelardo’s *Cavatina*, received a Jack Kent Cooke Young Artist Award, and won first prize at both the New York Laureate International Music Competition and the New York Young Performers Prize Competition. That autumn she began her studies at The Juilliard School as a scholar with Joel Smirnoff, graduating with a Bachelor of Music in 2026.",
+      "A committed chamber musician, she has performed with cellist Zoltán Onczay and pianist Abelardo Galang II, and has worked with David Bowlin, Elena Urioste and Alexander Kerr at the Sarasota Music Festival. In July 2026 she returned home to give Lucio San Pedro’s Violin Concerto in D minor, the first complete violin concerto by a Filipino composer, with the Manila Symphony Orchestra in its centennial season."
+    ],
+    "highlights": [
+      { "title": "The Juilliard School", "detail": "B.M., 2026 · studied with Joel Smirnoff" },
+      { "title": "Colburn Music Academy", "detail": "Kohl Scholar · studied with Joan Kwuon" },
+      { "title": "Jack Kent Cooke", "detail": "Young Artist Award, 2022" },
+      { "title": "First Prize ×2", "detail": "NY Laureate & NY Young Performers Prize, 2022" }
+    ]
+  },
+  "press": [
+    { "quote": "Easily concert of the year in Manila.", "source": "VERA Files · on the Sibelius Concerto, 2019" },
+    { "quote": "She has matured as a musician, not just a violinist.", "source": "Jeffrey Solares · Manila Symphony Orchestra" },
+    { "quote": "Simply bewitching.", "source": "VERA Files · on Gardel’s Por una cabeza" }
+  ],
+  "media": {
+    "subtitle": "Performances on film",
+    "featured": {
+      "youtube": "https://www.youtube.com/watch?v=lHCojdZ3hcg",
+      "title": "Sibelius Violin Concerto",
+      "description": "Movements II and III. Manila Symphony Orchestra, conducted by Tarmo Peltokoski, 2019.",
+      "thumbnail": "images/sibelius.jpg"
+    },
+    "videos": [
+      {
+        "youtube": "https://www.youtube.com/watch?v=GCXRps8uTuM",
+        "title": "Ryan Cayabyab · *Paraiso*",
+        "description": "With Louis Talusan and the Manila Symphony Junior Orchestra · Pfarrkirche Abtenau, Salzburg, 2024",
+        "thumbnail": "images/paraiso.jpg"
+      },
+      {
+        "youtube": "https://www.youtube.com/watch?v=7GvdET316L8",
+        "title": "Alejandro Consolacion II · *Alleluia*",
+        "description": "For violin and piano, with the composer at the piano",
+        "thumbnail": "images/alleluia.jpg"
+      }
+    ],
+    "audio": {
+      "show": true,
+      "label": "Audio · NPR",
+      "title": "Nicanor Abelardo · *Cavatina*, Op. 7",
+      "description": "From the Top, Show 410 · listen on SoundCloud ↗",
+      "link": "https://soundcloud.com/fromthetop-1/5-jeanne-rafaella-ibanez"
+    },
+    "channel_text": "More performances on Jeanne’s YouTube channel",
+    "channel_link": "https://www.youtube.com/@jmarquezviolin"
+  },
+  "performances": {
+    "subtitle": "Selected engagements",
+    "no_upcoming_text": "New engagements will be announced here. For bookings, get in touch.",
+    "list": [
+      { "date": "2026-07-04", "show_date_as": "day", "title": "San Pedro · Violin Concerto in *D minor*, Op. 51", "with": "Manila Symphony Orchestra · Jose Reyna Jr., conductor", "details": "Metropolitan Theater, Manila · Centennial season. Also: Buenaventura, *Youth*", "ticket_link": "" },
+      { "date": "2025-07-02", "show_date_as": "day", "title": "Chamber recital", "with": "With Zoltán Onczay, cello & Abelardo Galang II, piano", "details": "MSO Music Hall, Manila · Bartók, Piazzolla, Cayabyab", "ticket_link": "" },
+      { "date": "2024-07-02", "show_date_as": "day", "title": "Cayabyab · *Paraiso*", "with": "Manila Symphony Junior Orchestra · European tour", "details": "Pfarrkirche Abtenau, Salzburg, Austria", "ticket_link": "" },
+      { "date": "2024-01-01", "show_date_as": "year", "title": "Brahms · Violin Concerto", "with": "Manila Symphony Orchestra", "details": "Manila", "ticket_link": "" },
+      { "date": "2023-01-01", "show_date_as": "year", "title": "Mendelssohn · Violin Concerto", "with": "Manila Symphony Orchestra · tour", "details": "Manila · Iloilo · Science City of Muñoz", "ticket_link": "" },
+      { "date": "2022-07-26", "show_date_as": "day", "title": "Recital with Gabriel Allan Paguirigan", "with": "Performing Arts Hall, UP Visayas, Iloilo City", "details": "Mendelssohn, Saint-Saëns, Gardel", "ticket_link": "" },
+      { "date": "2022-06-19", "show_date_as": "day", "title": "Gardel · *Por una cabeza*", "with": "Manila Symphony Orchestra · Jeffrey Solares, conductor", "details": "Samsung Performing Arts Theater, Makati", "ticket_link": "" },
+      { "date": "2022-02-01", "show_date_as": "month", "title": "NPR’s *From the Top*, Show 410", "with": "Abelardo · Cavatina, Op. 7", "details": "Jack Kent Cooke Young Artist", "ticket_link": "" },
+      { "date": "2019-01-01", "show_date_as": "year", "title": "Sibelius · Violin Concerto", "with": "Manila Symphony Orchestra · Tarmo Peltokoski, conductor", "details": "Solo debut with the MSO", "ticket_link": "" }
+    ]
+  },
+  "repertoire": [
+    {
+      "group": "Concertos",
+      "works": [
+        { "composer": "Brahms", "work": "Violin Concerto in D major, Op. 77" },
+        { "composer": "Mendelssohn", "work": "Violin Concerto in E minor, Op. 64" },
+        { "composer": "Sibelius", "work": "Violin Concerto in D minor, Op. 47" },
+        { "composer": "San Pedro", "work": "Violin Concerto in D minor, Op. 51" },
+        { "composer": "Lalo", "work": "Symphonie espagnole" }
+      ]
+    },
+    {
+      "group": "Solo & Recital",
+      "works": [
+        { "composer": "Bach", "work": "Partita No. 2 in D minor, Ciaccona" },
+        { "composer": "Saint-Saëns", "work": "Introduction et Rondo capriccioso" },
+        { "composer": "Corigliano", "work": "*The Red Violin* Caprices" },
+        { "composer": "Gardel", "work": "*Por una cabeza* (arr. John Williams)" }
+      ]
+    },
+    {
+      "group": "Filipino Composers",
+      "works": [
+        { "composer": "Nicanor Abelardo", "work": "Cavatina, Op. 7" },
+        { "composer": "Lucio San Pedro", "work": "Violin Concerto in D minor" },
+        { "composer": "Antonio Buenaventura", "work": "*Youth*" },
+        { "composer": "Ryan Cayabyab", "work": "*Paraiso*" },
+        { "composer": "Alejandro Consolacion II", "work": "*Alleluia*" }
+      ]
+    }
+  ],
+  "contact": {
+    "intro": "For concert engagements, recitals, chamber collaborations and press, please get in touch.",
+    "links": [
+      { "label": "YouTube", "text": "@jmarquezviolin", "url": "https://www.youtube.com/@jmarquezviolin" }
+    ],
+    "enquiry_types": ["Concert engagement", "Recital / chamber music", "Press & media", "Other"]
+  },
+  "footer": {
+    "text": "Draft website for Jeanne Marquez. Photos: From the Top; Manila Symphony Orchestra; Manila Symphony Junior Orchestra."
+  }
+}
